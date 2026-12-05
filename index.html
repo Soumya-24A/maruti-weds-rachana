@@ -4,49 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maruti &amp; Rachana | Wedding Invitation</title>
-<meta name="description" content="Join us to celebrate the wedding of Maruti and Rachana on 10 December 2026 at Arer Farm House, Pamaladinni.">
+<meta name="description" content="Celebrate the wedding of Maruti and Rachana on 10 December 2026 at Arer Farm House, Pamaladinni.">
+<meta name="theme-color" content="#30131f">
 <style>
-:root{--gold:#b68a45;--ink:#44352c;--cream:#fffaf1}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;text-align:center}
-.hero{min-height:100vh;padding:64px 20px 48px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at top,#fff 0,#fffaf1 52%,#f1e2ca 100%)}
-.frame{width:min(760px,100%);border:1px solid #d6b77f;padding:clamp(28px,6vw,64px) 22px;position:relative;background:rgba(255,255,255,.55);box-shadow:0 18px 60px #7a58301c}
-.frame:before,.frame:after{content:"✦";position:absolute;color:var(--gold);font-size:25px}.frame:before{top:12px;left:16px}.frame:after{bottom:12px;right:16px}
-.small{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}
-h1{font-size:clamp(42px,9vw,76px);font-weight:normal;line-height:1.06;margin:22px 0 12px;color:#745333}
-.amp{font-style:italic;color:var(--gold);font-size:.7em}
-.rule{width:90px;height:1px;background:var(--gold);margin:26px auto}
-.names{font-size:clamp(18px,4vw,24px);letter-spacing:.12em}
-.date{font-size:clamp(20px,4vw,28px);color:#8b6637;margin:22px 0}
-.details{padding:60px 20px;max-width:760px;margin:auto}
-h2{font-weight:normal;color:#805d36;font-size:34px}
-.card{border:1px solid #dfc99f;padding:28px 18px;margin:22px auto;background:#fffdf8}
-button{background:#8b6637;color:white;border:0;padding:13px 24px;border-radius:30px;font-size:15px;cursor:pointer}
-a{color:#805d36}.count{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0}.unit{background:#fff;border:1px solid #e2cfaa;padding:14px 18px;min-width:75px}.unit b{display:block;font-size:27px;color:#805d36}.unit span{font:10px Arial;letter-spacing:.15em}
-footer{padding:25px;color:#997d5a;font:12px Arial}
+:root{--wine:#30131f;--wine2:#4b1d2c;--gold:#d9b56d;--cream:#fff6e8;--muted:#e9d8bd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wine);color:var(--cream);font-family:Georgia,'Times New Roman',serif;text-align:center}
+.hero{min-height:100svh;padding:34px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#713448 0,#431d2c 43%,#24101a 100%);position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#d9b56d55;font-size:clamp(130px,28vw,300px);line-height:1;pointer-events:none}
+.hero:before{top:-45px;left:-30px}.hero:after{bottom:-70px;right:-25px}
+.frame{width:min(720px,100%);padding:clamp(34px,7vw,70px) 20px;border:1px solid var(--gold);outline:1px solid #d9b56d55;outline-offset:8px;background:linear-gradient(145deg,#ffffff0c,#ffffff03);position:relative;z-index:1;box-shadow:0 24px 80px #10060b66}
+.ornament{color:var(--gold);font-size:32px;letter-spacing:12px;margin:8px 0 20px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+h1{font-weight:normal;font-size:clamp(48px,11vw,88px);line-height:1.02;margin:26px 0 18px;color:var(--cream)}
+.amp{display:block;color:var(--gold);font-style:italic;font-size:.62em;margin:8px 0}
+.rule{width:100px;height:1px;background:var(--gold);margin:25px auto}
+.subtitle{font:12px Arial,sans-serif;letter-spacing:.24em;color:var(--muted)}
+.date{font-size:clamp(23px,5vw,32px);color:var(--gold);letter-spacing:.12em;margin:24px 0 12px}
+.count{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:30px auto 0}
+.unit{min-width:66px;padding:12px 10px;border:1px solid #d9b56d77;background:#1e0b14a8}
+.unit b{display:block;font-size:clamp(23px,5vw,30px);font-weight:normal;color:var(--gold)}
+.unit span{font:9px Arial,sans-serif;letter-spacing:.16em;color:var(--muted)}
+main{max-width:820px;margin:auto;padding:58px 18px 48px}
+.card{padding:clamp(25px,5vw,42px) 20px;margin:0 auto 22px;border:1px solid #d9b56d88;background:linear-gradient(145deg,#512334,#351622);box-shadow:0 14px 35px #10060b44}
+.card .symbol{font-size:30px;color:var(--gold);margin-bottom:8px}
+h2{font-weight:normal;font-size:clamp(29px,6vw,39px);color:var(--gold);margin:12px 0 20px}
+p{line-height:1.8;color:var(--cream);font-size:17px}
+.place{font-size:clamp(20px,4vw,25px);line-height:1.65}
+.map{display:inline-block;margin-top:14px;padding:12px 22px;border:1px solid var(--gold);border-radius:30px;color:var(--gold);text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.08em;transition:.2s}
+.map:hover{background:var(--gold);color:var(--wine)}
+.closing{padding:22px 12px 36px}
+.closing h2{font-size:clamp(27px,6vw,38px)}
+footer{padding:20px 12px 28px;color:#c7a879;font:11px Arial,sans-serif;letter-spacing:.08em}
+@media(max-width:380px){.unit{min-width:59px;padding:10px 7px}.eyebrow{letter-spacing:.2em}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="frame">
-<div class="small">Together with our families</div>
-<div style="font-size:38px;color:#b68a45;margin:22px 0">❧</div>
-<div class="small">Joyfully invite you to celebrate</div>
-<h1>Maruti <span class="amp">&amp;</span><br>Rachana</h1>
+<div class="eyebrow">Together with our families</div>
+<div class="ornament">❧ ✧ ❧</div>
+<div class="eyebrow">Request the pleasure of your company</div>
+<h1>Maruti<span class="amp">&amp;</span>Rachana</h1>
 <div class="rule"></div>
-<div class="names">WEDDING CELEBRATION</div>
+<div class="subtitle">A CELEBRATION OF LOVE</div>
 <div class="date">10 · 12 · 2026</div>
-<div class="small">Your presence will make our day more special</div>
+<div class="eyebrow">Your blessings will make our day complete</div>
 <div class="count" id="countdown"><div class="unit"><b>—</b><span>DAYS</span></div><div class="unit"><b>—</b><span>HOURS</span></div><div class="unit"><b>—</b><span>MINUTES</span></div><div class="unit"><b>—</b><span>SECONDS</span></div></div>
 </div></header>
-<main class="details">
-<section class="card"><div class="small">With love, we invite you</div><h2>Wedding Ceremony</h2><p style="font-size:19px">Thursday, 10 December 2026</p><div class="rule"></div><h2>Venue</h2><p style="font-size:20px">Groom's Residence<br>Arer Farm House<br>Pamaladinni</p><a href="https://www.google.com/maps/search/?api=1&query=Arer+Farm+House+Pamaladinni" target="_blank" rel="noopener">View location on Google Maps ↗</a></section>
-<section class="card"><h2>Varmala Celebration</h2><p>Let’s celebrate this beautiful moment together with love, joy, and blessings.</p></section>
+<main>
+<section class="card">
+<div class="symbol">❧</div>
+<div class="eyebrow">With joy in our hearts</div>
+<h2>Wedding Ceremony</h2>
+<p>Thursday, 10 December 2026</p>
+<div class="rule"></div>
+<div class="eyebrow">The celebration will be held at</div>
+<h2>Wedding Venue</h2>
+<p class="place">Groom's Residence<br><strong>Arer Farm House</strong><br>Pamaladinni</p>
+<a class="map" href="https://www.google.com/maps/search/?api=1&query=Arer+Farm+House+Pamaladinni" target="_blank" rel="noopener">VIEW LOCATION ↗</a>
+</section>
+<section class="card">
+<div class="symbol">✧</div>
+<h2>With Love &amp; Blessings</h2>
+<p>Your presence and blessings will make our special day even more beautiful. We warmly invite you to celebrate this joyful occasion with us.</p>
+</section>
+<div class="closing">
+<div class="ornament">❧ ✧ ❧</div>
 <h2>We can't wait to celebrate with you!</h2>
 <p>With love,<br><strong>Maruti &amp; Rachana</strong></p>
+</div>
 </main>
-<footer>Made with love for Maruti &amp; Rachana · 10 December 2026</footer>
+<footer>MADE WITH LOVE · 10 DECEMBER 2026</footer>
 <script>
 const target=new Date('2026-12-10T00:00:00+05:30').getTime();
 function tick(){let n=Math.max(0,target-Date.now()),d=Math.floor(n/86400000);n%=86400000;let h=Math.floor(n/3600000);n%=3600000;let m=Math.floor(n/60000);let s=Math.floor(n%60000/1000);let vals=[d,h,m,s],labels=['DAYS','HOURS','MINUTES','SECONDS'];document.getElementById('countdown').innerHTML=vals.map((v,i)=>'<div class="unit"><b>'+v+'</b><span>'+labels[i]+'</span></div>').join('')}
 tick();setInterval(tick,1000);
 </script>
-</body></html>
+</body>
+</html>
