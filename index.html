@@ -63,10 +63,11 @@ footer{padding:20px 12px 28px;color:#8b756f;font:10px Arial,sans-serif;letter-sp
 
 body:before,body:after{content:'❦';position:fixed;z-index:4;color:#c5a36a88;font-size:clamp(48px,9vw,92px);pointer-events:none;line-height:1}body:before{top:8px;left:10px;transform:rotate(-28deg)}body:after{right:10px;bottom:8px;transform:rotate(152deg)}
 .petal-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}.petal{position:absolute;top:-12vh;width:12px;height:18px;border-radius:90% 10% 90% 10%;background:linear-gradient(135deg,#f7d6dc,#c76b83);opacity:.72;animation:petal-fall linear infinite;filter:drop-shadow(0 1px 2px #51283a22)}@keyframes petal-fall{0%{transform:translate3d(0,-12vh,0) rotate(0)}50%{transform:translate3d(55px,52vh,0) rotate(180deg)}100%{transform:translate3d(-25px,112vh,0) rotate(360deg)}}
-.welcome-inner{animation:royal-reveal 1.25s cubic-bezier(.2,.8,.2,1) both}@keyframes royal-reveal{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.welcome-inner{animation:royal-reveal 1.25s cubic-bezier(.2,.8,.2,1) both;position:relative;box-shadow:0 18px 55px #16091266;transform-origin:50% 0}.welcome.opening .welcome-inner{animation:envelope-open .85s ease-in forwards}@keyframes envelope-open{0%{transform:rotateX(0) scale(1);opacity:1}55%{transform:rotateX(-18deg) scale(.98);opacity:.9}100%{transform:rotateX(75deg) translateY(-35px) scale(.88);opacity:0}}@keyframes royal-reveal{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 .frame{position:relative}.frame:before,.frame:after{content:'❧';position:absolute;color:var(--gold);font-size:36px;line-height:1}.frame:before{top:10px;left:14px}.frame:after{right:14px;bottom:10px;transform:rotate(180deg)}
 .music-toggle{position:fixed;right:14px;bottom:14px;z-index:12;background:var(--wine);color:var(--cream);border:1px solid var(--gold);border-radius:30px;padding:11px 15px;font:10px Arial,sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:0 4px 16px #30152233}.music-toggle[aria-pressed=true]{background:var(--gold);color:#301522}
 .haldi-card{background:linear-gradient(145deg,#fff8df,#fffdf7);border:1px solid #d6b34e;position:relative;overflow:hidden}.haldi-card .symbol{color:#d5a72d}.haldi-card .date{color:#9b6b12}.haldi-card:before,.haldi-card:after{content:'✿';position:absolute;color:#d6b34e55;font-size:54px}.haldi-card:before{top:8px;left:12px}.haldi-card:after{right:12px;bottom:8px}
+.qr-card{background:#fffdf9}.qr-image{display:block;width:180px;height:180px;max-width:70%;margin:18px auto;padding:9px;background:white;border:1px solid #d8c4a4;border-radius:8px}.kannada{font-size:17px;line-height:1.9;color:var(--wine)}
 .save-date{background:linear-gradient(145deg,#51283a,#301522);color:#fff8ee;border:1px solid var(--gold)}.save-date h2,.save-date p{color:#fff8ee}.save-date .eyebrow{color:#e8cf9f}.save-date .date{color:#f1d79e}.save-date .btn{color:#f1d79e}
 </style>
 </head>
@@ -79,6 +80,7 @@ body:before,body:after{content:'❦';position:fixed;z-index:4;color:#c5a36a88;fo
     <div class="eyebrow">A special day is waiting</div>
     <h1>Maruti <span class="amp">&amp;</span> Rachana</h1>
     <p>We warmly invite you to share in our happiness.</p>
+    <p class="kannada">ನಮ್ಮ ಮದುವೆಯ ಸಂಭ್ರಮಕ್ಕೆ ಆತ್ಮೀಯ ಸ್ವಾಗತ</p>
     <button class="btn primary" id="openInvite">Open Invitation</button>
   </div>
 </div>
@@ -125,6 +127,12 @@ body:before,body:after{content:'❦';position:fixed;z-index:4;color:#c5a36a88;fo
   <p>Maruti &amp; Rachana<br>Thursday · 12:25 PM<br>Arer Farm House, Pamaladinni</p>
   <div class="actions"><button class="btn primary" id="shareDate" type="button">Share Save the Date</button><button class="btn" id="downloadDate" type="button">Download Details</button></div>
 </section>
+<section class="card qr-card" id="qrInvite">
+  <div class="symbol">✧</div><div class="eyebrow">Share our happy moments</div><h2>Scan to Open Invitation</h2>
+  <p>Share this QR code with family and friends.</p>
+  <img class="qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;data=https%3A%2F%2Fsoumya-24a.github.io%2Fmaruti-weds-rachana%2F" alt="QR code to open Maruti and Rachana wedding invitation">
+  <p class="kannada">ನಿಮ್ಮೆಲ್ಲರಿಗೂ ಆತ್ಮೀಯ ಸ್ವಾಗತ</p>
+</section>
 <section class="card">
   <div class="symbol">✧</div>
   <h2>With Love &amp; Blessings</h2>
@@ -146,7 +154,7 @@ let audioCtx=null,musicOn=false,musicTimer=null,noteIndex=0;
 const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
 function playNote(){if(!audioCtx||!musicOn)return;const now=audioCtx.currentTime,frequency=melody[noteIndex%melody.length];noteIndex++;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.72);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.75)}
 function setMusic(on){const btn=document.getElementById('musicToggle');if(on){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.textContent='♫ Music unavailable';return}audioCtx=audioCtx||new AC();audioCtx.resume();musicOn=true;playNote();musicTimer=setInterval(playNote,520)}else{musicOn=false;if(musicTimer)clearInterval(musicTimer);if(audioCtx)audioCtx.suspend()}btn.textContent=musicOn?'♫ Music: On':'♫ Music: Off';btn.setAttribute('aria-pressed',String(musicOn))}
-document.getElementById('openInvite').addEventListener('click',()=>{document.getElementById('welcome').classList.add('hidden');setMusic(true)});
+document.getElementById('openInvite').addEventListener('click',()=>{const cover=document.getElementById('welcome');cover.classList.add('opening');setMusic(true);setTimeout(()=>cover.classList.add('hidden'),820)});
 document.getElementById('musicToggle').addEventListener('click',()=>setMusic(!musicOn));
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const layer=document.getElementById('petals');for(let i=0;i<16;i++){const p=document.createElement('span');p.className='petal';p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(9+Math.random()*13)+'s';p.style.animationDelay=(-Math.random()*18)+'s';layer.appendChild(p)}}
 function saveDateText(){return 'SAVE THE DATE\nMaruti & Rachana\nThursday, 10 December 2026 at 12:25 PM\nGroom’s Residence, Arer Farm House, Pamaladinni\nYour blessings will make our day complete.'}
