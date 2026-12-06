@@ -66,6 +66,7 @@ body:before,body:after{content:'❦';position:fixed;z-index:4;color:#c5a36a88;fo
 .welcome-inner{animation:royal-reveal 1.25s cubic-bezier(.2,.8,.2,1) both}@keyframes royal-reveal{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 .frame{position:relative}.frame:before,.frame:after{content:'❧';position:absolute;color:var(--gold);font-size:36px;line-height:1}.frame:before{top:10px;left:14px}.frame:after{right:14px;bottom:10px;transform:rotate(180deg)}
 .music-toggle{position:fixed;right:14px;bottom:14px;z-index:12;background:var(--wine);color:var(--cream);border:1px solid var(--gold);border-radius:30px;padding:11px 15px;font:10px Arial,sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:0 4px 16px #30152233}.music-toggle[aria-pressed=true]{background:var(--gold);color:#301522}
+.haldi-card{background:linear-gradient(145deg,#fff8df,#fffdf7);border:1px solid #d6b34e;position:relative;overflow:hidden}.haldi-card .symbol{color:#d5a72d}.haldi-card .date{color:#9b6b12}.haldi-card:before,.haldi-card:after{content:'✿';position:absolute;color:#d6b34e55;font-size:54px}.haldi-card:before{top:8px;left:12px}.haldi-card:after{right:12px;bottom:8px}
 .save-date{background:linear-gradient(145deg,#51283a,#301522);color:#fff8ee;border:1px solid var(--gold)}.save-date h2,.save-date p{color:#fff8ee}.save-date .eyebrow{color:#e8cf9f}.save-date .date{color:#f1d79e}.save-date .btn{color:#f1d79e}
 </style>
 </head>
@@ -91,9 +92,19 @@ body:before,body:after{content:'❦';position:fixed;z-index:4;color:#c5a36a88;fo
   <div class="date">10 · 12 · 2026</div>
   <div class="eyebrow">Your blessings will make our day complete</div>
   <div class="count" id="countdown" aria-live="off"><div class="unit"><b>—</b><span>DAYS</span></div><div class="unit"><b>—</b><span>HOURS</span></div><div class="unit"><b>—</b><span>MINUTES</span></div><div class="unit"><b>—</b><span>SECONDS</span></div></div>
-  <div class="actions"><a class="btn" href="#details">Wedding Details</a></div>
+  <div class="actions"><a class="btn" href="#haldi">Haldi Ceremony</a><a class="btn" href="#details">Wedding Details</a></div>
 </div></header>
 <main>
+<section class="card haldi-card" id="haldi">
+  <div class="symbol">✿ ✧ ✿</div>
+  <div class="eyebrow">A joyful celebration of traditions</div>
+  <h2>Haldi Ceremony</h2>
+  <div class="date">09 · 12 · 2026</div>
+  <p><strong>Wednesday, 9 December 2026</strong><br><strong>8:00 PM</strong></p>
+  <div class="rule"></div>
+  <p>Join us for an evening filled with turmeric, flowers, laughter and blessings as we celebrate the beginning of our wedding festivities.</p>
+  <div class="eyebrow">Venue details to be shared soon</div>
+</section>
 <section class="card" id="details">
   <div class="symbol">❧</div>
   <div class="eyebrow">With joy in our hearts</div>
@@ -143,7 +154,7 @@ document.getElementById('shareDate').addEventListener('click',async()=>{const da
 document.getElementById('downloadDate').addEventListener('click',()=>{const blob=new Blob([saveDateText()+'\n'+location.href],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Maruti-and-Rachana-Save-the-Date.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)});
 
 document.getElementById('calendarBtn').addEventListener('click',()=>{
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maruti and Rachana//Wedding//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:maruti-rachana-wedding-20261210','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Kolkata:20261210T122500','DTEND;TZID=Asia/Kolkata:20261210T150000','SUMMARY:Wedding of Maruti and Rachana','LOCATION:Groom\'s Residence, Arer Farm House, Pamaladinni','DESCRIPTION:Join us to celebrate the wedding of Maruti and Rachana.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maruti and Rachana//Wedding//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:maruti-rachana-wedding-20261210','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Kolkata:20261210T122500','DTEND;TZID=Asia/Kolkata:20261210T150000','SUMMARY:Wedding of Maruti and Rachana','LOCATION:Groom\'s Residence, Arer Farm House, Pamaladinni','DESCRIPTION:Join us to celebrate the wedding of Maruti and Rachana.','END:VEVENT','BEGIN:VEVENT','UID:maruti-rachana-haldi-20261209','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Kolkata:20261209T200000','DTEND;TZID=Asia/Kolkata:20261209T220000','SUMMARY:Haldi Ceremony - Maruti and Rachana','DESCRIPTION:Join us for the Haldi ceremony of Maruti and Rachana. Venue details to be shared soon.','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Maruti-and-Rachana-Wedding.ics';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 });
 </script>
