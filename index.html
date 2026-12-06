@@ -82,7 +82,7 @@ footer{padding:20px 12px 28px;color:#8b756f;font:10px Arial,sans-serif;letter-sp
   <div class="date">10 · 12 · 2026</div>
   <div class="eyebrow">Your blessings will make our day complete</div>
   <div class="count" id="countdown" aria-live="off"><div class="unit"><b>—</b><span>DAYS</span></div><div class="unit"><b>—</b><span>HOURS</span></div><div class="unit"><b>—</b><span>MINUTES</span></div><div class="unit"><b>—</b><span>SECONDS</span></div></div>
-  <div class="actions"><a class="btn primary" href="#rsvp">RSVP</a><a class="btn" href="#details">Wedding Details</a></div>
+  <div class="actions"><a class="btn" href="#details">Wedding Details</a></div>
 </div></header>
 <main>
 <section class="card" id="details">
@@ -99,31 +99,6 @@ footer{padding:20px 12px 28px;color:#8b756f;font:10px Arial,sans-serif;letter-sp
     <button class="btn" id="calendarBtn" type="button">Add to Calendar</button>
   </div>
 </section>
-<section class="card" id="gallery">
-  <div class="symbol">✧</div>
-  <div class="eyebrow">A glimpse of our journey</div>
-  <h2>Our Photo</h2>
-  <div class="gallery-grid">
-    <img src="beach-photo.jpg" alt="Maruti and Rachana by the seaside" class="gallery-image">
-  </div>
-  <p class="gallery-note">Tap the photo to view it in full size</p>
-</section>
-<section class="card" id="rsvp">
-  <div class="symbol">♡</div>
-  <div class="eyebrow">Kindly let us know</div>
-  <h2>RSVP</h2>
-  <p>We would love to know if you can join our celebration.</p>
-  <form class="rsvp-form" id="rsvpForm">
-    <label for="guestName">Your name</label>
-    <input id="guestName" name="guestName" placeholder="Enter your name" required>
-    <label for="attendance">Will you attend?</label>
-    <select id="attendance" name="attendance"><option value="Joyfully accepts">Joyfully accepts</option><option value="Regretfully declines">Regretfully declines</option></select>
-    <label for="guestCount">Number of guests</label>
-    <select id="guestCount" name="guestCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
-    <button class="btn primary" type="submit">Send RSVP</button>
-    <p class="hint">Your phone's share options will open with your RSVP message. You can send it to the family.</p>
-  </form>
-</section>
 <section class="card">
   <div class="symbol">✧</div>
   <h2>With Love &amp; Blessings</h2>
@@ -136,10 +111,6 @@ footer{padding:20px 12px 28px;color:#8b756f;font:10px Arial,sans-serif;letter-sp
 </div>
 </main>
 <footer>MADE WITH LOVE · 10 DECEMBER 2026</footer>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
-  <button type="button" id="closeLightbox" aria-label="Close photo">×</button>
-  <img src="beach-photo.jpg" alt="Maruti and Rachana by the seaside">
-</div>
 <script>
 const target=new Date('2026-12-10T00:00:00+05:30').getTime();
 function tick(){let n=Math.max(0,target-Date.now()),d=Math.floor(n/86400000);n%=86400000;let h=Math.floor(n/3600000);n%=3600000;let m=Math.floor(n/60000);let s=Math.floor(n%60000/1000);let vals=[d,h,m,s],labels=['DAYS','HOURS','MINUTES','SECONDS'];document.getElementById('countdown').innerHTML=vals.map((v,i)=>'<div class="unit"><b>'+v+'</b><span>'+labels[i]+'</span></div>').join('')}
@@ -149,18 +120,6 @@ document.getElementById('calendarBtn').addEventListener('click',()=>{
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maruti and Rachana//Wedding//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:maruti-rachana-wedding-20261210','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Kolkata:20261210T122500','DTEND;TZID=Asia/Kolkata:20261210T150000','SUMMARY:Wedding of Maruti and Rachana','LOCATION:Groom\'s Residence, Arer Farm House, Pamaladinni','DESCRIPTION:Join us to celebrate the wedding of Maruti and Rachana.','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Maruti-and-Rachana-Wedding.ics';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 });
-document.getElementById('rsvpForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const name=document.getElementById('guestName').value.trim(),attendance=document.getElementById('attendance').value,guests=document.getElementById('guestCount').value;
-  const message='Wedding RSVP – Maruti & Rachana\nName: '+name+'\nResponse: '+attendance+'\nNumber of guests: '+guests+'\nWedding: 10 December 2026 at 12:25 PM';
-  if(navigator.share){try{await navigator.share({title:'Wedding RSVP',text:message})}catch(err){if(err.name!=='AbortError')alert('Please copy your RSVP message and send it to the family.\n\n'+message)}}
-  else if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(message);alert('RSVP message copied. Please send it to the family.')}catch(err){alert(message)}}
-  else{alert(message)}
-});
-const lightbox=document.getElementById('lightbox');
-document.querySelectorAll('.gallery-image').forEach(img=>img.addEventListener('click',()=>lightbox.classList.add('open')));
-document.getElementById('closeLightbox').addEventListener('click',()=>lightbox.classList.remove('open'));
-lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.classList.remove('open')});
 </script>
 </body>
 </html>
