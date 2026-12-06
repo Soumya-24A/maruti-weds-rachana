@@ -60,9 +60,18 @@ footer{padding:20px 12px 28px;color:#8b756f;font:10px Arial,sans-serif;letter-sp
 .lightbox button{position:absolute;top:18px;right:20px;border:1px solid var(--gold);background:transparent;color:white;border-radius:50%;width:42px;height:42px;font-size:24px}
 @media(max-width:480px){main{padding:30px 13px}.frame{padding-left:12px;padding-right:12px}.actions .btn{width:100%;max-width:260px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+body:before,body:after{content:'❦';position:fixed;z-index:4;color:#c5a36a88;font-size:clamp(48px,9vw,92px);pointer-events:none;line-height:1}body:before{top:8px;left:10px;transform:rotate(-28deg)}body:after{right:10px;bottom:8px;transform:rotate(152deg)}
+.petal-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}.petal{position:absolute;top:-12vh;width:12px;height:18px;border-radius:90% 10% 90% 10%;background:linear-gradient(135deg,#f7d6dc,#c76b83);opacity:.72;animation:petal-fall linear infinite;filter:drop-shadow(0 1px 2px #51283a22)}@keyframes petal-fall{0%{transform:translate3d(0,-12vh,0) rotate(0)}50%{transform:translate3d(55px,52vh,0) rotate(180deg)}100%{transform:translate3d(-25px,112vh,0) rotate(360deg)}}
+.welcome-inner{animation:royal-reveal 1.25s cubic-bezier(.2,.8,.2,1) both}@keyframes royal-reveal{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.frame{position:relative}.frame:before,.frame:after{content:'❧';position:absolute;color:var(--gold);font-size:36px;line-height:1}.frame:before{top:10px;left:14px}.frame:after{right:14px;bottom:10px;transform:rotate(180deg)}
+.music-toggle{position:fixed;right:14px;bottom:14px;z-index:12;background:var(--wine);color:var(--cream);border:1px solid var(--gold);border-radius:30px;padding:11px 15px;font:10px Arial,sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:0 4px 16px #30152233}.music-toggle[aria-pressed=true]{background:var(--gold);color:#301522}
+.save-date{background:linear-gradient(145deg,#51283a,#301522);color:#fff8ee;border:1px solid var(--gold)}.save-date h2,.save-date p{color:#fff8ee}.save-date .eyebrow{color:#e8cf9f}.save-date .date{color:#f1d79e}.save-date .btn{color:#f1d79e}
 </style>
 </head>
 <body>
+<div class="petal-layer" id="petals" aria-hidden="true"></div>
+<button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">♫ Music: Off</button>
 <div class="welcome" id="welcome">
   <div class="welcome-inner">
     <div class="ornament">❧ ✧ ❧</div>
@@ -99,6 +108,12 @@ footer{padding:20px 12px 28px;color:#8b756f;font:10px Arial,sans-serif;letter-sp
     <button class="btn" id="calendarBtn" type="button">Add to Calendar</button>
   </div>
 </section>
+<section class="card save-date" id="saveDate">
+  <div class="symbol">✧</div><div class="eyebrow">A date to remember</div><h2>Save the Date</h2>
+  <div class="date">10 · 12 · 2026</div>
+  <p>Maruti &amp; Rachana<br>Thursday · 12:25 PM<br>Arer Farm House, Pamaladinni</p>
+  <div class="actions"><button class="btn primary" id="shareDate" type="button">Share Save the Date</button><button class="btn" id="downloadDate" type="button">Download Details</button></div>
+</section>
 <section class="card">
   <div class="symbol">✧</div>
   <h2>With Love &amp; Blessings</h2>
@@ -115,7 +130,18 @@ footer{padding:20px 12px 28px;color:#8b756f;font:10px Arial,sans-serif;letter-sp
 const target=new Date('2026-12-10T00:00:00+05:30').getTime();
 function tick(){let n=Math.max(0,target-Date.now()),d=Math.floor(n/86400000);n%=86400000;let h=Math.floor(n/3600000);n%=3600000;let m=Math.floor(n/60000);let s=Math.floor(n%60000/1000);let vals=[d,h,m,s],labels=['DAYS','HOURS','MINUTES','SECONDS'];document.getElementById('countdown').innerHTML=vals.map((v,i)=>'<div class="unit"><b>'+v+'</b><span>'+labels[i]+'</span></div>').join('')}
 tick();setInterval(tick,1000);
-document.getElementById('openInvite').addEventListener('click',()=>document.getElementById('welcome').classList.add('hidden'));
+
+let audioCtx=null,musicOn=false,musicTimer=null,noteIndex=0;
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
+function playNote(){if(!audioCtx||!musicOn)return;const now=audioCtx.currentTime,frequency=melody[noteIndex%melody.length];noteIndex++;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.72);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.75)}
+function setMusic(on){const btn=document.getElementById('musicToggle');if(on){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.textContent='♫ Music unavailable';return}audioCtx=audioCtx||new AC();audioCtx.resume();musicOn=true;playNote();musicTimer=setInterval(playNote,520)}else{musicOn=false;if(musicTimer)clearInterval(musicTimer);if(audioCtx)audioCtx.suspend()}btn.textContent=musicOn?'♫ Music: On':'♫ Music: Off';btn.setAttribute('aria-pressed',String(musicOn))}
+document.getElementById('openInvite').addEventListener('click',()=>{document.getElementById('welcome').classList.add('hidden');setMusic(true)});
+document.getElementById('musicToggle').addEventListener('click',()=>setMusic(!musicOn));
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const layer=document.getElementById('petals');for(let i=0;i<16;i++){const p=document.createElement('span');p.className='petal';p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(9+Math.random()*13)+'s';p.style.animationDelay=(-Math.random()*18)+'s';layer.appendChild(p)}}
+function saveDateText(){return 'SAVE THE DATE\nMaruti & Rachana\nThursday, 10 December 2026 at 12:25 PM\nGroom’s Residence, Arer Farm House, Pamaladinni\nYour blessings will make our day complete.'}
+document.getElementById('shareDate').addEventListener('click',async()=>{const data={title:'Save the Date | Maruti & Rachana',text:saveDateText(),url:location.href};if(navigator.share){try{await navigator.share(data)}catch(e){}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(data.text+'\n'+data.url);alert('Save the Date details copied.')}catch(e){alert(data.text)}}else{alert(data.text+'\n'+data.url)}});
+document.getElementById('downloadDate').addEventListener('click',()=>{const blob=new Blob([saveDateText()+'\n'+location.href],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Maruti-and-Rachana-Save-the-Date.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)});
+
 document.getElementById('calendarBtn').addEventListener('click',()=>{
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maruti and Rachana//Wedding//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:maruti-rachana-wedding-20261210','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Kolkata:20261210T122500','DTEND;TZID=Asia/Kolkata:20261210T150000','SUMMARY:Wedding of Maruti and Rachana','LOCATION:Groom\'s Residence, Arer Farm House, Pamaladinni','DESCRIPTION:Join us to celebrate the wedding of Maruti and Rachana.','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Maruti-and-Rachana-Wedding.ics';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
