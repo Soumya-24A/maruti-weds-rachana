@@ -103,7 +103,7 @@ body:before,body:after{content:'❦';position:fixed;z-index:4;color:#c5a36a88;fo
   <p><strong>Wednesday, 9 December 2026</strong><br><strong>8:00 PM</strong></p>
   <div class="rule"></div>
   <p>Join us for an evening filled with turmeric, flowers, laughter and blessings as we celebrate the beginning of our wedding festivities.</p>
-  <div class="eyebrow">Venue details to be shared soon</div>
+  <div class="eyebrow">Venue</div><p><strong>Arer Farm House</strong><br>Pamaladinni</p><div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Arer+Farm+House+Pamaladinni" target="_blank" rel="noopener">Get Directions ↗</a></div>
 </section>
 <section class="card" id="details">
   <div class="symbol">❧</div>
@@ -154,7 +154,7 @@ document.getElementById('shareDate').addEventListener('click',async()=>{const da
 document.getElementById('downloadDate').addEventListener('click',()=>{const blob=new Blob([saveDateText()+'\n'+location.href],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Maruti-and-Rachana-Save-the-Date.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)});
 
 document.getElementById('calendarBtn').addEventListener('click',()=>{
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maruti and Rachana//Wedding//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:maruti-rachana-wedding-20261210','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Kolkata:20261210T122500','DTEND;TZID=Asia/Kolkata:20261210T150000','SUMMARY:Wedding of Maruti and Rachana','LOCATION:Groom\'s Residence, Arer Farm House, Pamaladinni','DESCRIPTION:Join us to celebrate the wedding of Maruti and Rachana.','END:VEVENT','BEGIN:VEVENT','UID:maruti-rachana-haldi-20261209','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Kolkata:20261209T200000','DTEND;TZID=Asia/Kolkata:20261209T220000','SUMMARY:Haldi Ceremony - Maruti and Rachana','DESCRIPTION:Join us for the Haldi ceremony of Maruti and Rachana. Venue details to be shared soon.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maruti and Rachana//Wedding//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:maruti-rachana-wedding-20261210','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Kolkata:20261210T122500','DTEND;TZID=Asia/Kolkata:20261210T150000','SUMMARY:Wedding of Maruti and Rachana','LOCATION:Groom\'s Residence, Arer Farm House, Pamaladinni','DESCRIPTION:Join us to celebrate the wedding of Maruti and Rachana.','END:VEVENT','BEGIN:VEVENT','UID:maruti-rachana-haldi-20261209','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Kolkata:20261209T200000','DTEND;TZID=Asia/Kolkata:20261209T220000','SUMMARY:Haldi Ceremony - Maruti and Rachana','LOCATION:Arer Farm House, Pamaladinni','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Maruti-and-Rachana-Wedding.ics';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 });
 </script>
